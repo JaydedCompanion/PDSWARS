@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using FishNet.Component.Transforming;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Object.Synchronizing.Internal;
+using PDSWARS.GameState;
 using UnityEngine;
 
 namespace PDSWARS.Universe.Cubes {
@@ -112,11 +114,14 @@ namespace PDSWARS.Universe.Cubes {
             /// <returns>The Cubelet (MonoBehaviour) instance that has been added to the scene.</returns>
             public Cubelet Instantiate() {
                 if (!_instance) {
-                    _instance = UnityEngine.Object.Instantiate(Prefab, Parent.transform);
+                    _instance = UnityEngine.Object.Instantiate(Prefab);
                     _instance.Position = Position;
+                    _instance.NetworkObject.SetParent(Parent);
                     _instance.transform.localPosition = Position * _instance.size;
+                    _instance.transform.localRotation = Quaternion.identity;
+                    _instance.pdsEndpoint = Parent.PdsEndpoint;
                     return _instance;
-                };
+                }
                 Debug.LogWarning("Cubelet instance already existed! Returning existing instance instead of creating a new one...");
                 return _instance;
             }
@@ -132,9 +137,11 @@ namespace PDSWARS.Universe.Cubes {
             }
         }
         private static Cubelet _cubelet;
-
+        
+        
         public Vector3Int Position { get; protected set; }
         public int size = 1;
+        public string pdsEndpoint;
 
     }
 

@@ -96,7 +96,7 @@ namespace PDSWARS.Universe.Cubes {
         public void InstantiateCubelets() {
             Debug.Log($"Instantiating collection of {_cubelets.Count} cubelets.");
             foreach (KeyValuePair<Vector3Int, Cubelet.Data> pair in _cubelets.Collection)
-                if (pair.Value is { Initialized: true }) {
+                if (pair.Value is { Initialized: true }) { // Checks if Value is not null, and Initialized is true simultaneously
                     var instance = pair.Value.Instantiate();
                     InstanceFinder.ServerManager.Spawn(instance.gameObject);
                 }
