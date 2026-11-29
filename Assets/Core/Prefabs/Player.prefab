@@ -27,8 +27,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 404880077949755604}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalRotation: {x: 0.46193963, y: 0.3314131, z: -0.19134127, w: 0.80010355}
+  m_LocalPosition: {x: -10, y: 25, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36,7 +36,7 @@ Transform:
   - {fileID: 8590993456898772113}
   - {fileID: 5513873774562876693}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: 45, z: 0}
 --- !u!114 &349030237024326697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49,14 +49,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03e5fbab1b239427084da7dda35ef576, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PDSWARS::PDSWARS.Universe.PlayerView
-  _componentIndexCache: 255
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 3057155344890457646}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 3057155344890457646}
+  currentState: 0
   handleDisplay: {fileID: 1844406646346895617}
   povCam: {fileID: 8208072220019167364}
-  panActionName: Pan
+  selectableLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  breachableLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  actionNamePan: Pan
+  actionNameSelect: Select
+  actionNameRoam: Roam
   panSensitivity: {x: 1, y: -1}
-  scrollSensitivity: 1
+  roamSensitivity: {x: -0.5, y: -0.5}
+  scrollSensitivity: -1
+  lerpSpeed: 10
   focus: {fileID: 0}
 --- !u!114 &789954361441181518
 MonoBehaviour:
@@ -70,9 +81,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Component.Transforming.NetworkTransform
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 3057155344890457646}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 3057155344890457646}
   _componentConfiguration: 0
   _synchronizeParent: 0
   _packing:
@@ -123,7 +134,9 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 349030237024326697}
+  - {fileID: 789954361441181518}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -134,7 +147,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: 0
+  _initializedTimestamp: -8584056712053959968
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -153,15 +166,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 0
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 5646316725899481426
   SceneId: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: -10, y: 25, z: -10}
+    Rotation: {x: 0.46193963, y: 0.3314131, z: -0.19134127, w: 0.80010355}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
 --- !u!1 &789501058586964920
 GameObject:
   m_ObjectHideFlags: 0

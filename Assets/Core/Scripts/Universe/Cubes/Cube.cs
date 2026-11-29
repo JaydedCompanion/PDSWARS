@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using FishNet;
@@ -6,22 +7,43 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Serializing;
 using PDSWARS.GameState;
+using TMPro;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace PDSWARS.Universe.Cubes {
 
     public class Cube : NetworkBehaviour {
 
-        public int volume;
 
         private readonly SyncDictionary<Vector3Int, Cubelet.Data> _cubelets = new();
         private readonly SyncDictionary<Vector3Int, Cubelet.Data> _exposedCubelets = new();
-        public string PdsEndpoint { get; private set; }
+        private readonly SyncVar<Vector3> _spinAxis = new();
+        public readonly SyncVar<string> PdsEndpoint = new();
+        
+        public int volume;
+        public float spinSpeed;
+        
+        public TextMeshPro Text {
+            get {
+                if (_text != null) return _text;
+                return _text = GetComponent<TextMeshPro>();
+            }
+        }
+        private TextMeshPro _text;
 
         public override void OnStartServer() {
             Debug.Log($"PDS Cube OnStartServer {PdsEndpoint}.");
             Initialize();
             InstantiateCubelets();
+        }
+
+        public override void OnStartNetwork() {
+            Text.text = PdsEndpoint.Value;
+        }
+
+        private void Update() {
+            transform.Rotate(_spinAxis.Value, spinSpeed * Time.deltaTime);
         }
 
         public Cubelet.Data GetCubelet(Vector3Int pos) {
@@ -47,6 +69,7 @@ namespace PDSWARS.Universe.Cubes {
             Debug.Log($"Initialized collection of {_cubelets.Count} cubelets.");
             _exposedCubelets.Collection = exposed;
             _exposedCubelets.DirtyAll();
+            _spinAxis.Value = Random.insideUnitSphere;
         }
 
         /// <summary>
@@ -73,6 +96,8 @@ namespace PDSWARS.Universe.Cubes {
             return newCubelet;
         }
 
+        [Server]
+        public void RemoveCubelet(Vector3Int pos) => RemoveCubelet(_cubelets[pos]);
         /// <summary>
         /// Destroys, despawns, and removes <paramref name="cubelet"/> from the cubelets (and exposed cubelets, if applicable) collection.
         /// </summary>
@@ -107,7 +132,7 @@ namespace PDSWARS.Universe.Cubes {
             Cube newCube = Instantiate(Resources.Load<Cube>("Prefabs/PDS"));
             var mngr = InstanceFinder.ServerManager;
             newCube.transform.position = position;
-            newCube.PdsEndpoint = endpoint;
+            newCube.PdsEndpoint.Value = endpoint;
             newCube.gameObject.name = $"Cube {endpoint} (PDS)";
             mngr.Spawn(newCube.gameObject);
             return newCube;

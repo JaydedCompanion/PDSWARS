@@ -48,3 +48,4 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 0}
   _networkObjectCache: {fileID: 0}
   playerPrefab: {fileID: 349030237024326697, guid: 966cbff39ed8b427fb0774feaf1671b2, type: 3}
+  cubeSpacing: 20

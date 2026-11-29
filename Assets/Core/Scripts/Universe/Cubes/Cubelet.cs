@@ -119,7 +119,7 @@ namespace PDSWARS.Universe.Cubes {
                     _instance.NetworkObject.SetParent(Parent);
                     _instance.transform.localPosition = Position * _instance.size;
                     _instance.transform.localRotation = Quaternion.identity;
-                    _instance.pdsEndpoint = Parent.PdsEndpoint;
+                    _instance.pdsEndpoint = Parent.PdsEndpoint.Value;
                     return _instance;
                 }
                 Debug.LogWarning("Cubelet instance already existed! Returning existing instance instead of creating a new one...");

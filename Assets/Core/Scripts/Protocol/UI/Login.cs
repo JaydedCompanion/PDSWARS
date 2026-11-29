@@ -73,6 +73,7 @@ namespace PDSWARS.Protocol.UI {
             PlayerView.AtpAuthClient = AtpLogin.AuthenticatedClient;
             PlayerView.AtpIdentity = AtpLogin.Identity;
             onSuccessfulLogin?.Invoke();
+            gameObject.SetActive(false);
         }
 
     }

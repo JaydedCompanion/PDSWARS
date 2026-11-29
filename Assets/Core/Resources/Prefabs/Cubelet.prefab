@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 9103265304324873804}
   - component: {fileID: 3469144007490140271}
   - component: {fileID: 5514948588897318207}
-  m_Layer: 0
+  - component: {fileID: 9165218512772324179}
+  m_Layer: 7
   m_Name: Cubelet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156,6 +157,27 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!65 &9165218512772324179
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771857870641371480}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3608820976173977933
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +189,7 @@ GameObject:
   - component: {fileID: 3094774996998249328}
   - component: {fileID: 1802822965965676027}
   - component: {fileID: 3731685346085981663}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
