@@ -22,17 +22,19 @@ namespace PDSWARS.Networking {
             #if UNITY_EDITOR
             if (!autostartServerIfEditor)
                 return;
-            #endif 
-            #if (UNITY_EDITOR || UNITY_SERVER)
-            ushort.TryParse(PlayerPrefs.GetString("ServerPort", "7770"), out var port);
-            InstanceFinder.ServerManager.StartConnection(port); 
-            gameObject.SetActive(false);
+            HostServer();
             #endif
         }
 
         public void Join() {
             ushort.TryParse(PlayerPrefs.GetString("ServerPort", "7770"), out var port);
             NetworkManager?.ClientManager.StartConnection(string.IsNullOrEmpty(fieldServer.text) ? PlayerPrefs.GetString("ServerAddress", "localhost") : fieldServer.text, port);
+        }
+
+        public void HostServer() {
+            ushort.TryParse(PlayerPrefs.GetString("ServerPort", "7770"), out var port);
+            InstanceFinder.ServerManager.StartConnection(port); 
+            gameObject.SetActive(false);
         }
 
     }
