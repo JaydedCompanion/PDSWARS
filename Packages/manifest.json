@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "actor.rpg.atproto-unity": "file:/Users/JaydedCompanion/Downloads/atproto-unity-main/AtProtoUnity",
+    "actor.rpg.atproto-unity": "https://github.com/rpg-actor/atproto-unity.git?path=/AtProtoUnity",
     "com.firstgeargames.fishnet": "https://github.com/FirstGearGames/FishNet.git?path=Assets/FishNet",
     "com.unity.dedicated-server": "2.0.2",
     "com.unity.ide.rider": "3.0.38",

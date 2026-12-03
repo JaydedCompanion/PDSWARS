@@ -1,14 +1,15 @@
 {
   "dependencies": {
     "actor.rpg.atproto-unity": {
-      "version": "file:/Users/JaydedCompanion/Downloads/atproto-unity-main/AtProtoUnity",
+      "version": "https://github.com/rpg-actor/atproto-unity.git?path=/AtProtoUnity",
       "depth": 0,
-      "source": "local",
+      "source": "git",
       "dependencies": {
         "com.unity.modules.imageconversion": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0",
         "com.unity.nuget.newtonsoft-json": "3.2.2"
-      }
+      },
+      "hash": "c84df629a03d2ac6827bd74fe48eaa4577edc589"
     },
     "com.firstgeargames.fishnet": {
       "version": "https://github.com/FirstGearGames/FishNet.git?path=Assets/FishNet",
